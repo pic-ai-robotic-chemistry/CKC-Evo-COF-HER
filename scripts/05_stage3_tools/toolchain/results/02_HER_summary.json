@@ -1,0 +1,13 @@
+{
+  "input_rows": 6023,
+  "feature_count": 331,
+  "label_field": "HER_ML_gate",
+  "label_source": "Frozen three-class XGBoost HER classifier",
+  "label_counts": {
+    "low": 4386,
+    "medium": 1463,
+    "high": 174
+  },
+  "label_rule": "argmax(P_HER_high, P_HER_low, P_HER_medium)",
+  "model_retrained": false
+}

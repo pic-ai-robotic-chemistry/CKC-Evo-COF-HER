@@ -1,0 +1,3 @@
+﻿role,new_index,entity_id,scope_status,has_primary_amine,has_nitrile,evidence_basis,decision_reason
+amine,9,Ami-9,out_of_scope_nitrile_only,False,True,name_and_available_candidate_structure,Nitrile-bearing monomer without a primary amine site; excluded from the imine-condensation scope
+amine,23,Ami-23,out_of_scope_nitrile_only,False,True,name_and_available_candidate_structure,Nitrile-bearing monomer without a primary amine site; excluded from the imine-condensation scope

@@ -1,0 +1,17 @@
+{
+  "monomer_index_base": 0,
+  "monomer_index_order": "Figure 3 deduplicated axis (plot_coordinate_zero_based)",
+  "candidate_id_formula": "new_aldehyde_index * 125 + new_amine_index",
+  "monomer_counts": {
+    "aldehyde": 124,
+    "amine": 125
+  },
+  "current_candidate_pairs": 6494,
+  "candidate_status_counts": {
+    "model_ready_exact_identity": 6023,
+    "identity_or_feature_pending": 328,
+    "out_of_scope_nitrile_only": 143
+  },
+  "HER_model_input_rows": 6023,
+  "mechanism_input_rows": 6023
+}

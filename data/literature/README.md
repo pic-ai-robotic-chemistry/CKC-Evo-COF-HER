@@ -1,0 +1,3 @@
+# Training-paper metadata (211 papers)
+
+[`her_training_paper_metadata_211.jsonl`](her_training_paper_metadata_211.jsonl) contains 211 records for papers used to build the training dataset, with one unique normalized DOI per record. Each record includes `doi`, `file_name` and `folder`. The file_name and folder fields identify the source files. You may reuse the metadata and obtain the corresponding article PDFs separately through your own access channels.

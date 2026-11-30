@@ -1,0 +1,17 @@
+{
+  "model_scored": 6023,
+  "HER_low_excluded": 4386,
+  "mechanism_evaluated": 1637,
+  "mechanism_retained": 1515,
+  "active_mechanism_gate_rules": 43,
+  "active_continuous_ranking_terms": 18,
+  "electronic_pair_rules": 5,
+  "top5_current_candidate_indices": [
+    9090,
+    1127,
+    12749,
+    1750,
+    6193
+  ],
+  "selection_formula": "multi_mechanism_score - repeat_family_penalty * prior_selected_count_in_family"
+}

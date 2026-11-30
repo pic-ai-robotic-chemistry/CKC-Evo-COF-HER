@@ -1,0 +1,6 @@
+cof_name,candidate_uid,A_canonical_smiles,B_canonical_smiles,measured_HER_rank
+BTO-Bf,A072_B090,O=Cc1ccc(N(c2ccc(C=O)cc2)c2ccc(-c3ccc(-c4ccc(N(c5ccc(C=O)cc5)c5ccc(C=O)cc5)cc4)c4nonc34)cc2)cc1,Nc1ccc(-c2ccc3c(c2)-c2cc(-c4ccc(N)cc4)ccc2C3=C2c3ccc(-c4ccc(N)cc4)cc3-c3cc(-c4ccc(N)cc4)ccc32)cc1,1
+Bf-BT,A009_B002,O=Cc1ccc(-c2ccc3c(c2)-c2cc(-c4ccc(C=O)cc4)ccc2C3=C2c3ccc(-c4ccc(C=O)cc4)cc3-c3cc(-c4ccc(C=O)cc4)ccc32)cc1,Nc1ccc(N(c2ccc(N)cc2)c2ccc(-c3ccc(-c4ccc(N(c5ccc(N)cc5)c5ccc(N)cc5)cc4)c4nsnc34)cc2)cc1,2
+2BT-CZ,A014_B000,O=Cc1ccc(N(c2ccc(C=O)cc2)c2ccc(-c3ccc(-c4ccc(-c5ccc(N(c6ccc(C=O)cc6)c6ccc(C=O)cc6)cc5)c5nsnc45)c4nsnc34)cc2)cc1,Nc1ccc(-c2ccc3c(c2)c2cc(-c4ccc(N)cc4)ccc2n3-n2c3ccc(-c4ccc(N)cc4)cc3c3cc(-c4ccc(N)cc4)ccc32)cc1,3
+BT-TPDA,A101_B124,O=Cc1ccc(N(c2ccc(C=O)cc2)c2ccc(-c3ccc(-c4ccc(N(c5ccc(C=O)cc5)c5ccc(C=O)cc5)cc4)c4nsnc34)cc2)cc1,Nc1ccc(-c2cc(-c3ccc(N)cc3)c(-c3ccc(N)cc3)cc2-c2ccc(N)cc2)cc1,4
+NaPNS-phpy,A049_B068,O=Cc1ccc(N(c2ccc(C=O)cc2)c2ccc(-c3c4ccccc4c(-c4ccc(N(c5ccc(C=O)cc5)c5ccc(C=O)cc5)cc4)c4nsnc34)cc2)cc1,Nc1ccc(-c2ccc(-c3cc(-c4ccc(-c5ccc(N)cc5)cc4)c4ccc5c(-c6ccc(-c7ccc(N)cc7)cc6)cc(-c6ccc(-c7ccc(N)cc7)cc6)c6ccc3c4c65)cc2)cc1,5

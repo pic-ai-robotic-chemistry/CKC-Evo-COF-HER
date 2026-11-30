@@ -1,0 +1,22 @@
+{
+  "status": "pass",
+  "figure3_reference_identity_set_matches": true,
+  "selection_order_matches_measured_HER_order": false,
+  "selection_order": [
+    "A072_B090",
+    "A009_B002",
+    "A101_B124",
+    "A014_B000",
+    "A049_B068"
+  ],
+  "figure3_measured_HER_order": [
+    "A072_B090",
+    "A009_B002",
+    "A014_B000",
+    "A101_B124",
+    "A049_B068"
+  ],
+  "selected_only_uids": [],
+  "reference_only_uids": [],
+  "structure_mismatch_uids": []
+}

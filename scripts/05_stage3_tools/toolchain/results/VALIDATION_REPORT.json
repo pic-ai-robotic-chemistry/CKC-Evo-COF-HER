@@ -1,0 +1,21 @@
+{
+  "status": "pass",
+  "monomer_index_order": "Figure 3 axis (plot_coordinate_zero_based)",
+  "candidate_count": 6494,
+  "model_ready_structure_identity_audit": {
+    "unique_stored_canonical_smiles_pairs": 6023,
+    "duplicate_stored_structure_groups": 0,
+    "rows_in_duplicate_groups": 0
+  },
+  "HER_label_counts": {
+    "low": 4386,
+    "medium": 1463,
+    "high": 174
+  },
+  "mechanism_evaluated": 1637,
+  "mechanism_retained": 1515,
+  "active_rule_count": 43,
+  "selected_count": 5,
+  "mechanism_recomputed_from_feature_matrix": 1637,
+  "selection_verified_against_recomputed_evidence": true
+}

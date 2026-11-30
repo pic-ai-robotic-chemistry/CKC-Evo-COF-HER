@@ -1,0 +1,43 @@
+{
+  "dataset_counts": {
+    "cof_all_records.jsonl": 1518,
+    "cof_quantified_photocatalytic_her.jsonl": 1230,
+    "cof_her_classification.jsonl": 1114
+  },
+  "material_identity_groups": 1216,
+  "her_classification_counts": {
+    "medium": 342,
+    "high": 251,
+    "low": 521
+  },
+  "her_thresholds_umol_g_h": {
+    "low": "<=5000",
+    "medium": ">5000 and <=20000",
+    "high": ">20000"
+  },
+  "membership_rules": {
+    "cof_all_records.jsonl": "每条源记录输出一行，覆盖全部应用和仅有材料属性的记录。",
+    "cof_quantified_photocatalytic_her.jsonl": "仅包含有可量化常规光催化 HER 数据的记录，保留各种原始单位。",
+    "cof_her_classification.jsonl": "仅包含有可直接分档的常规光催化 HER 质量归一化速率的记录。"
+  },
+  "field_notes": {
+    "source": "原始 DOI、文件名、JSONL 行号及原记录哈希。",
+    "material_id": "同 DOI 内的材料身份分组，可关联多条独立记录。",
+    "synthesis": "保留原始合成参数。activation_method_status 区分缺字段、未填值和已报告。",
+    "characterization": "保留原始表征数值或描述及单位。",
+    "applications": "保留源反应、测试条件和原始性能值，涵盖非产氢应用。",
+    "her": "独立的反应和单位核验结果，保留测量量纲。同一源行的多个测量在数组内保存。",
+    "null": "未提供值或源文件使用缺失占位符。明确填写的 None 字符串保留。"
+  },
+  "excluded_workflow_fields": [
+    "step1",
+    "step2",
+    "step2_inventory",
+    "step3_entry 层级及抽取 ID",
+    "title",
+    "abstract",
+    "index",
+    "data_provenance",
+    "旧性能分档及派生评分"
+  ]
+}

@@ -1,0 +1,2125 @@
+{
+  "schema_version": "1.0",
+  "release_name": "V24 complete executable rule set",
+  "scope": "Rules that materially affect V24 eligibility, mechanism filtering, ranking, and Top-k selection",
+  "provenance": {
+    "active_gate_rules": "frozen structure-only rules incorporated below",
+    "gate_rule_registry": "docs/active_rule_registry.csv",
+    "broader_rule_registry": "docs/rule_provenance_registry.csv",
+    "mechanism_aggregation": "mechanism_gate in this file",
+    "ranking_configuration": "ranking and selection in this file"
+  },
+  "eligibility_gate": {
+    "field": "HER_ML_gate",
+    "operator": "!=",
+    "value": "low",
+    "interpretation": "Retain medium/high predictions from the frozen XGBoost HER classifier for mechanism review"
+  },
+  "mechanism_gate": {
+    "active_rule_count": 43,
+    "registered_inactive_rule_count": 56,
+    "rules": [
+      {
+        "rule_id": "DMR0004",
+        "source_class": "data_mined_ml_rule",
+        "source_file": "structured_literature_rule_mining",
+        "target": "HER_high_association",
+        "rule_text": "overall_iupac_motif_aromatic_phenyl_count <= 0.5 AND A_B_compact_absdiff_logp > 3.4174 AND A_compact_hetero_fraction > 0.236111",
+        "rule_expression": "overall_iupac_motif_aromatic_phenyl_count <= 0.5 AND A_B_compact_absdiff_logp > 3.4174 AND A_compact_hetero_fraction > 0.236111",
+        "predicate": {
+          "mode": "all",
+          "conditions": [
+            {
+              "feature": "overall_iupac_motif_aromatic_phenyl_count",
+              "op": "<=",
+              "value": 0.5
+            },
+            {
+              "feature": "A_B_compact_absdiff_logp",
+              "op": ">",
+              "value": 3.4174000024795532
+            },
+            {
+              "feature": "A_compact_hetero_fraction",
+              "op": ">",
+              "value": 0.2361111119389534
+            }
+          ]
+        },
+        "direction": "positive",
+        "weight": 0.8905531946279711,
+        "support_n": 26.0,
+        "precision": 0.7307692307692307,
+        "recall": 0.5277777777777778,
+        "coverage": 0.0684210526315789,
+        "lift": 7.713675213675213,
+        "bootstrap_stability": 1.0,
+        "rulefit_coefficient": null,
+        "statistical_status": "data_supported",
+        "accepted_for_compilation": true,
+        "compilation_status": "compiled",
+        "legacy_mechanism_label": "Light Harvesting Tool",
+        "chemistry_review_status": "requires_mechanism_interpretation",
+        "topic_cluster": 4,
+        "mechanism_category": "Light Harvesting",
+        "mechanism_assignment_method": "KMeans_topic_then_mechanism_constrained_interpretation",
+        "weight_provenance": "nested_grouped_cv_structure_only_literature"
+      },
+      {
+        "rule_id": "DMR0007",
+        "source_class": "data_mined_ml_rule",
+        "source_file": "structured_literature_rule_mining",
+        "target": "HER_high_association",
+        "rule_text": "overall_iupac_motif_aromatic_phenyl_count > 0.5 AND A_compact_tritopic > 0.5 AND B_compact_hetero_fraction <= 0.300905",
+        "rule_expression": "overall_iupac_motif_aromatic_phenyl_count > 0.5 AND A_compact_tritopic > 0.5 AND B_compact_hetero_fraction <= 0.300905",
+        "predicate": {
+          "mode": "all",
+          "conditions": [
+            {
+              "feature": "overall_iupac_motif_aromatic_phenyl_count",
+              "op": ">",
+              "value": 0.5
+            },
+            {
+              "feature": "A_compact_tritopic",
+              "op": ">",
+              "value": 0.5
+            },
+            {
+              "feature": "B_compact_hetero_fraction",
+              "op": "<=",
+              "value": 0.3009049892425537
+            }
+          ]
+        },
+        "direction": "positive",
+        "weight": 0.5044943201530763,
+        "support_n": 53.0,
+        "precision": 0.2264150943396226,
+        "recall": 0.3333333333333333,
+        "coverage": 0.1394736842105263,
+        "lift": 2.389937106918239,
+        "bootstrap_stability": 1.0,
+        "rulefit_coefficient": null,
+        "statistical_status": "data_supported",
+        "accepted_for_compilation": true,
+        "compilation_status": "compiled",
+        "legacy_mechanism_label": "Light Harvesting Tool",
+        "chemistry_review_status": "requires_mechanism_interpretation",
+        "topic_cluster": 1,
+        "mechanism_category": "Light Harvesting",
+        "mechanism_assignment_method": "KMeans_topic_then_mechanism_constrained_interpretation",
+        "weight_provenance": "nested_grouped_cv_structure_only_literature"
+      },
+      {
+        "rule_id": "DMR0012",
+        "source_class": "data_mined_ml_rule",
+        "source_file": "structured_literature_rule_mining",
+        "target": "HER_high_association",
+        "rule_text": "overall_iupac_motif_aromatic_phenyl_count <= 0.5 AND overall_range_rdkit_logp > 3.4174 AND A_compact_hetero_fraction > 0.236111",
+        "rule_expression": "overall_iupac_motif_aromatic_phenyl_count <= 0.5 AND overall_range_rdkit_logp > 3.4174 AND A_compact_hetero_fraction > 0.236111",
+        "predicate": {
+          "mode": "all",
+          "conditions": [
+            {
+              "feature": "overall_iupac_motif_aromatic_phenyl_count",
+              "op": "<=",
+              "value": 0.5
+            },
+            {
+              "feature": "overall_range_rdkit_logp",
+              "op": ">",
+              "value": 3.4174000024795532
+            },
+            {
+              "feature": "A_compact_hetero_fraction",
+              "op": ">",
+              "value": 0.2361111119389534
+            }
+          ]
+        },
+        "direction": "positive",
+        "weight": 0.8905531946279711,
+        "support_n": 26.0,
+        "precision": 0.7307692307692307,
+        "recall": 0.5277777777777778,
+        "coverage": 0.0684210526315789,
+        "lift": 7.713675213675213,
+        "bootstrap_stability": 1.0,
+        "rulefit_coefficient": null,
+        "statistical_status": "data_supported",
+        "accepted_for_compilation": true,
+        "compilation_status": "compiled",
+        "legacy_mechanism_label": "Light Harvesting Tool",
+        "chemistry_review_status": "requires_mechanism_interpretation",
+        "topic_cluster": 4,
+        "mechanism_category": "Light Harvesting",
+        "mechanism_assignment_method": "KMeans_topic_then_mechanism_constrained_interpretation",
+        "weight_provenance": "nested_grouped_cv_structure_only_literature"
+      },
+      {
+        "rule_id": "DMR0018",
+        "source_class": "data_mined_ml_rule",
+        "source_file": "structured_literature_rule_mining",
+        "target": "HER_high_association",
+        "rule_text": "overall_iupac_motif_aromatic_phenyl_count <= 0.5 AND A_B_absdiff_logp > 3.4174 AND A_compact_hetero_fraction > 0.236111",
+        "rule_expression": "overall_iupac_motif_aromatic_phenyl_count <= 0.5 AND A_B_absdiff_logp > 3.4174 AND A_compact_hetero_fraction > 0.236111",
+        "predicate": {
+          "mode": "all",
+          "conditions": [
+            {
+              "feature": "overall_iupac_motif_aromatic_phenyl_count",
+              "op": "<=",
+              "value": 0.5
+            },
+            {
+              "feature": "A_B_absdiff_logp",
+              "op": ">",
+              "value": 3.4174000024795532
+            },
+            {
+              "feature": "A_compact_hetero_fraction",
+              "op": ">",
+              "value": 0.2361111119389534
+            }
+          ]
+        },
+        "direction": "positive",
+        "weight": 0.8905531946279711,
+        "support_n": 26.0,
+        "precision": 0.7307692307692307,
+        "recall": 0.5277777777777778,
+        "coverage": 0.0684210526315789,
+        "lift": 7.713675213675213,
+        "bootstrap_stability": 1.0,
+        "rulefit_coefficient": null,
+        "statistical_status": "data_supported",
+        "accepted_for_compilation": true,
+        "compilation_status": "compiled",
+        "legacy_mechanism_label": "Light Harvesting Tool",
+        "chemistry_review_status": "requires_mechanism_interpretation",
+        "topic_cluster": 4,
+        "mechanism_category": "Light Harvesting",
+        "mechanism_assignment_method": "KMeans_topic_then_mechanism_constrained_interpretation",
+        "weight_provenance": "nested_grouped_cv_structure_only_literature"
+      },
+      {
+        "rule_id": "DMR0165",
+        "source_class": "data_mined_ml_rule",
+        "source_file": "structured_literature_rule_mining",
+        "target": "BET_favorable_association",
+        "rule_text": "overall_mean_rdkit_tpsa <= 50.51 AND A_compact_halogen_count > 3.5",
+        "rule_expression": "overall_mean_rdkit_tpsa <= 50.51 AND A_compact_halogen_count > 3.5",
+        "predicate": {
+          "mode": "all",
+          "conditions": [
+            {
+              "feature": "overall_mean_rdkit_tpsa",
+              "op": "<=",
+              "value": 50.510000228881836
+            },
+            {
+              "feature": "A_compact_halogen_count",
+              "op": ">",
+              "value": 3.5
+            }
+          ]
+        },
+        "direction": "positive",
+        "weight": 0.2244327819982242,
+        "support_n": 51.0,
+        "precision": 0.6470588235294118,
+        "recall": 0.0926966292134831,
+        "coverage": 0.0632754342431761,
+        "lift": 1.4649702577660275,
+        "bootstrap_stability": 1.0,
+        "rulefit_coefficient": null,
+        "statistical_status": "data_supported",
+        "accepted_for_compilation": true,
+        "compilation_status": "compiled",
+        "legacy_mechanism_label": "Surface Reaction & Interface Tool",
+        "chemistry_review_status": "requires_mechanism_interpretation",
+        "topic_cluster": 0,
+        "mechanism_category": "Surface Reaction & Interface",
+        "mechanism_assignment_method": "KMeans_topic_then_mechanism_constrained_interpretation",
+        "weight_provenance": "nested_grouped_cv_structure_only_literature"
+      },
+      {
+        "rule_id": "DMR0167",
+        "source_class": "data_mined_ml_rule",
+        "source_file": "structured_literature_rule_mining",
+        "target": "BET_favorable_association",
+        "rule_text": "overall_mean_rdkit_tpsa > 50.51 AND overall_max_rdkit_rotatable_bonds > 2.5 AND A_B_compact_absdiff_rigidity_index <= 0.234314",
+        "rule_expression": "overall_mean_rdkit_tpsa > 50.51 AND overall_max_rdkit_rotatable_bonds > 2.5 AND A_B_compact_absdiff_rigidity_index <= 0.234314",
+        "predicate": {
+          "mode": "all",
+          "conditions": [
+            {
+              "feature": "overall_mean_rdkit_tpsa",
+              "op": ">",
+              "value": 50.510000228881836
+            },
+            {
+              "feature": "overall_max_rdkit_rotatable_bonds",
+              "op": ">",
+              "value": 2.5
+            },
+            {
+              "feature": "A_B_compact_absdiff_rigidity_index",
+              "op": "<=",
+              "value": 0.2343137264251709
+            }
+          ]
+        },
+        "direction": "positive",
+        "weight": 0.019351013454199942,
+        "support_n": 131.0,
+        "precision": 0.7709923664122137,
+        "recall": 0.2837078651685393,
+        "coverage": 0.162531017369727,
+        "lift": 1.7455613688995624,
+        "bootstrap_stability": 1.0,
+        "rulefit_coefficient": null,
+        "statistical_status": "data_supported",
+        "accepted_for_compilation": true,
+        "compilation_status": "compiled",
+        "legacy_mechanism_label": "Surface Reaction & Interface Tool",
+        "chemistry_review_status": "requires_mechanism_interpretation",
+        "topic_cluster": 0,
+        "mechanism_category": "Surface Reaction & Interface",
+        "mechanism_assignment_method": "KMeans_topic_then_mechanism_constrained_interpretation",
+        "weight_provenance": "nested_grouped_cv_structure_only_literature"
+      },
+      {
+        "rule_id": "DMR0171",
+        "source_class": "data_mined_ml_rule",
+        "source_file": "structured_literature_rule_mining",
+        "target": "BET_favorable_association",
+        "rule_text": "A_B_mean_tpsa <= 50.51 AND A_compact_halogen_count > 3.5",
+        "rule_expression": "A_B_mean_tpsa <= 50.51 AND A_compact_halogen_count > 3.5",
+        "predicate": {
+          "mode": "all",
+          "conditions": [
+            {
+              "feature": "A_B_mean_tpsa",
+              "op": "<=",
+              "value": 50.510000228881836
+            },
+            {
+              "feature": "A_compact_halogen_count",
+              "op": ">",
+              "value": 3.5
+            }
+          ]
+        },
+        "direction": "positive",
+        "weight": 0.2244327819982242,
+        "support_n": 51.0,
+        "precision": 0.6470588235294118,
+        "recall": 0.0926966292134831,
+        "coverage": 0.0632754342431761,
+        "lift": 1.4649702577660275,
+        "bootstrap_stability": 1.0,
+        "rulefit_coefficient": null,
+        "statistical_status": "data_supported",
+        "accepted_for_compilation": true,
+        "compilation_status": "compiled",
+        "legacy_mechanism_label": "Surface Reaction & Interface Tool",
+        "chemistry_review_status": "requires_mechanism_interpretation",
+        "topic_cluster": 0,
+        "mechanism_category": "Surface Reaction & Interface",
+        "mechanism_assignment_method": "KMeans_topic_then_mechanism_constrained_interpretation",
+        "weight_provenance": "nested_grouped_cv_structure_only_literature"
+      },
+      {
+        "rule_id": "DMR0173",
+        "source_class": "data_mined_ml_rule",
+        "source_file": "structured_literature_rule_mining",
+        "target": "BET_favorable_association",
+        "rule_text": "A_B_mean_tpsa > 50.51 AND overall_max_rdkit_rotatable_bonds > 2.5 AND A_B_compact_absdiff_aromatic_atom_fraction <= 0.234314",
+        "rule_expression": "A_B_mean_tpsa > 50.51 AND overall_max_rdkit_rotatable_bonds > 2.5 AND A_B_compact_absdiff_aromatic_atom_fraction <= 0.234314",
+        "predicate": {
+          "mode": "all",
+          "conditions": [
+            {
+              "feature": "A_B_mean_tpsa",
+              "op": ">",
+              "value": 50.510000228881836
+            },
+            {
+              "feature": "overall_max_rdkit_rotatable_bonds",
+              "op": ">",
+              "value": 2.5
+            },
+            {
+              "feature": "A_B_compact_absdiff_aromatic_atom_fraction",
+              "op": "<=",
+              "value": 0.2343137264251709
+            }
+          ]
+        },
+        "direction": "positive",
+        "weight": 0.019351013454199942,
+        "support_n": 131.0,
+        "precision": 0.7709923664122137,
+        "recall": 0.2837078651685393,
+        "coverage": 0.162531017369727,
+        "lift": 1.7455613688995624,
+        "bootstrap_stability": 1.0,
+        "rulefit_coefficient": null,
+        "statistical_status": "data_supported",
+        "accepted_for_compilation": true,
+        "compilation_status": "compiled",
+        "legacy_mechanism_label": "Surface Reaction & Interface Tool",
+        "chemistry_review_status": "requires_mechanism_interpretation",
+        "topic_cluster": 0,
+        "mechanism_category": "Surface Reaction & Interface",
+        "mechanism_assignment_method": "KMeans_topic_then_mechanism_constrained_interpretation",
+        "weight_provenance": "nested_grouped_cv_structure_only_literature"
+      },
+      {
+        "rule_id": "DMR0175",
+        "source_class": "data_mined_ml_rule",
+        "source_file": "structured_literature_rule_mining",
+        "target": "BET_favorable_association",
+        "rule_text": "overall_mean_rdkit_tpsa > 50.51 AND overall_max_rdkit_rotatable_bonds > 2.5 AND A_B_compact_absdiff_aromatic_atom_fraction <= 0.234314",
+        "rule_expression": "overall_mean_rdkit_tpsa > 50.51 AND overall_max_rdkit_rotatable_bonds > 2.5 AND A_B_compact_absdiff_aromatic_atom_fraction <= 0.234314",
+        "predicate": {
+          "mode": "all",
+          "conditions": [
+            {
+              "feature": "overall_mean_rdkit_tpsa",
+              "op": ">",
+              "value": 50.510000228881836
+            },
+            {
+              "feature": "overall_max_rdkit_rotatable_bonds",
+              "op": ">",
+              "value": 2.5
+            },
+            {
+              "feature": "A_B_compact_absdiff_aromatic_atom_fraction",
+              "op": "<=",
+              "value": 0.2343137264251709
+            }
+          ]
+        },
+        "direction": "positive",
+        "weight": 0.019351013454199942,
+        "support_n": 131.0,
+        "precision": 0.7709923664122137,
+        "recall": 0.2837078651685393,
+        "coverage": 0.162531017369727,
+        "lift": 1.7455613688995624,
+        "bootstrap_stability": 1.0,
+        "rulefit_coefficient": null,
+        "statistical_status": "data_supported",
+        "accepted_for_compilation": true,
+        "compilation_status": "compiled",
+        "legacy_mechanism_label": "Surface Reaction & Interface Tool",
+        "chemistry_review_status": "requires_mechanism_interpretation",
+        "topic_cluster": 0,
+        "mechanism_category": "Surface Reaction & Interface",
+        "mechanism_assignment_method": "KMeans_topic_then_mechanism_constrained_interpretation",
+        "weight_provenance": "nested_grouped_cv_structure_only_literature"
+      },
+      {
+        "rule_id": "DMR0179",
+        "source_class": "data_mined_ml_rule",
+        "source_file": "structured_literature_rule_mining",
+        "target": "BET_favorable_association",
+        "rule_text": "overall_sum_rdkit_tpsa <= 101.02 AND A_compact_halogen_count > 3.5",
+        "rule_expression": "overall_sum_rdkit_tpsa <= 101.02 AND A_compact_halogen_count > 3.5",
+        "predicate": {
+          "mode": "all",
+          "conditions": [
+            {
+              "feature": "overall_sum_rdkit_tpsa",
+              "op": "<=",
+              "value": 101.02000045776367
+            },
+            {
+              "feature": "A_compact_halogen_count",
+              "op": ">",
+              "value": 3.5
+            }
+          ]
+        },
+        "direction": "positive",
+        "weight": 0.2244327819982242,
+        "support_n": 51.0,
+        "precision": 0.6470588235294118,
+        "recall": 0.0926966292134831,
+        "coverage": 0.0632754342431761,
+        "lift": 1.4649702577660275,
+        "bootstrap_stability": 1.0,
+        "rulefit_coefficient": null,
+        "statistical_status": "data_supported",
+        "accepted_for_compilation": true,
+        "compilation_status": "compiled",
+        "legacy_mechanism_label": "Surface Reaction & Interface Tool",
+        "chemistry_review_status": "requires_mechanism_interpretation",
+        "topic_cluster": 0,
+        "mechanism_category": "Surface Reaction & Interface",
+        "mechanism_assignment_method": "KMeans_topic_then_mechanism_constrained_interpretation",
+        "weight_provenance": "nested_grouped_cv_structure_only_literature"
+      },
+      {
+        "rule_id": "DMR0181",
+        "source_class": "data_mined_ml_rule",
+        "source_file": "structured_literature_rule_mining",
+        "target": "BET_favorable_association",
+        "rule_text": "overall_sum_rdkit_tpsa > 101.02 AND overall_max_rdkit_rotatable_bonds > 2.5 AND A_B_compact_absdiff_aromatic_atom_fraction <= 0.234314",
+        "rule_expression": "overall_sum_rdkit_tpsa > 101.02 AND overall_max_rdkit_rotatable_bonds > 2.5 AND A_B_compact_absdiff_aromatic_atom_fraction <= 0.234314",
+        "predicate": {
+          "mode": "all",
+          "conditions": [
+            {
+              "feature": "overall_sum_rdkit_tpsa",
+              "op": ">",
+              "value": 101.02000045776367
+            },
+            {
+              "feature": "overall_max_rdkit_rotatable_bonds",
+              "op": ">",
+              "value": 2.5
+            },
+            {
+              "feature": "A_B_compact_absdiff_aromatic_atom_fraction",
+              "op": "<=",
+              "value": 0.2343137264251709
+            }
+          ]
+        },
+        "direction": "positive",
+        "weight": 0.019351013454199942,
+        "support_n": 131.0,
+        "precision": 0.7709923664122137,
+        "recall": 0.2837078651685393,
+        "coverage": 0.162531017369727,
+        "lift": 1.7455613688995624,
+        "bootstrap_stability": 1.0,
+        "rulefit_coefficient": null,
+        "statistical_status": "data_supported",
+        "accepted_for_compilation": true,
+        "compilation_status": "compiled",
+        "legacy_mechanism_label": "Surface Reaction & Interface Tool",
+        "chemistry_review_status": "requires_mechanism_interpretation",
+        "topic_cluster": 0,
+        "mechanism_category": "Surface Reaction & Interface",
+        "mechanism_assignment_method": "KMeans_topic_then_mechanism_constrained_interpretation",
+        "weight_provenance": "nested_grouped_cv_structure_only_literature"
+      },
+      {
+        "rule_id": "DMR0185",
+        "source_class": "data_mined_ml_rule",
+        "source_file": "structured_literature_rule_mining",
+        "target": "BET_favorable_association",
+        "rule_text": "A_B_compact_mean_tpsa <= 50.51 AND A_compact_halogen_count > 3.5",
+        "rule_expression": "A_B_compact_mean_tpsa <= 50.51 AND A_compact_halogen_count > 3.5",
+        "predicate": {
+          "mode": "all",
+          "conditions": [
+            {
+              "feature": "A_B_compact_mean_tpsa",
+              "op": "<=",
+              "value": 50.510000228881836
+            },
+            {
+              "feature": "A_compact_halogen_count",
+              "op": ">",
+              "value": 3.5
+            }
+          ]
+        },
+        "direction": "positive",
+        "weight": 0.2244327819982242,
+        "support_n": 51.0,
+        "precision": 0.6470588235294118,
+        "recall": 0.0926966292134831,
+        "coverage": 0.0632754342431761,
+        "lift": 1.4649702577660275,
+        "bootstrap_stability": 1.0,
+        "rulefit_coefficient": null,
+        "statistical_status": "data_supported",
+        "accepted_for_compilation": true,
+        "compilation_status": "compiled",
+        "legacy_mechanism_label": "Surface Reaction & Interface Tool",
+        "chemistry_review_status": "requires_mechanism_interpretation",
+        "topic_cluster": 0,
+        "mechanism_category": "Surface Reaction & Interface",
+        "mechanism_assignment_method": "KMeans_topic_then_mechanism_constrained_interpretation",
+        "weight_provenance": "nested_grouped_cv_structure_only_literature"
+      },
+      {
+        "rule_id": "DMR0188",
+        "source_class": "data_mined_ml_rule",
+        "source_file": "structured_literature_rule_mining",
+        "target": "BET_favorable_association",
+        "rule_text": "A_B_compact_mean_tpsa > 50.51 AND overall_max_rdkit_rotatable_bonds > 2.5 AND A_B_compact_conjugation_match > 0.765686",
+        "rule_expression": "A_B_compact_mean_tpsa > 50.51 AND overall_max_rdkit_rotatable_bonds > 2.5 AND A_B_compact_conjugation_match > 0.765686",
+        "predicate": {
+          "mode": "all",
+          "conditions": [
+            {
+              "feature": "A_B_compact_mean_tpsa",
+              "op": ">",
+              "value": 50.510000228881836
+            },
+            {
+              "feature": "overall_max_rdkit_rotatable_bonds",
+              "op": ">",
+              "value": 2.5
+            },
+            {
+              "feature": "A_B_compact_conjugation_match",
+              "op": ">",
+              "value": 0.7656862735748291
+            }
+          ]
+        },
+        "direction": "positive",
+        "weight": 0.019351013454199942,
+        "support_n": 131.0,
+        "precision": 0.7709923664122137,
+        "recall": 0.2837078651685393,
+        "coverage": 0.162531017369727,
+        "lift": 1.7455613688995624,
+        "bootstrap_stability": 1.0,
+        "rulefit_coefficient": null,
+        "statistical_status": "data_supported",
+        "accepted_for_compilation": true,
+        "compilation_status": "compiled",
+        "legacy_mechanism_label": "Surface Reaction & Interface Tool",
+        "chemistry_review_status": "requires_mechanism_interpretation",
+        "topic_cluster": 0,
+        "mechanism_category": "Surface Reaction & Interface",
+        "mechanism_assignment_method": "KMeans_topic_then_mechanism_constrained_interpretation",
+        "weight_provenance": "nested_grouped_cv_structure_only_literature"
+      },
+      {
+        "rule_id": "DMR0189",
+        "source_class": "data_mined_ml_rule",
+        "source_file": "structured_literature_rule_mining",
+        "target": "BET_favorable_association",
+        "rule_text": "A_B_compact_mean_tpsa > 50.51 AND overall_max_rdkit_rotatable_bonds > 2.5 AND A_B_compact_absdiff_aromatic_atom_fraction <= 0.234314",
+        "rule_expression": "A_B_compact_mean_tpsa > 50.51 AND overall_max_rdkit_rotatable_bonds > 2.5 AND A_B_compact_absdiff_aromatic_atom_fraction <= 0.234314",
+        "predicate": {
+          "mode": "all",
+          "conditions": [
+            {
+              "feature": "A_B_compact_mean_tpsa",
+              "op": ">",
+              "value": 50.510000228881836
+            },
+            {
+              "feature": "overall_max_rdkit_rotatable_bonds",
+              "op": ">",
+              "value": 2.5
+            },
+            {
+              "feature": "A_B_compact_absdiff_aromatic_atom_fraction",
+              "op": "<=",
+              "value": 0.2343137264251709
+            }
+          ]
+        },
+        "direction": "positive",
+        "weight": 0.019351013454199942,
+        "support_n": 131.0,
+        "precision": 0.7709923664122137,
+        "recall": 0.2837078651685393,
+        "coverage": 0.162531017369727,
+        "lift": 1.7455613688995624,
+        "bootstrap_stability": 1.0,
+        "rulefit_coefficient": null,
+        "statistical_status": "data_supported",
+        "accepted_for_compilation": true,
+        "compilation_status": "compiled",
+        "legacy_mechanism_label": "Surface Reaction & Interface Tool",
+        "chemistry_review_status": "requires_mechanism_interpretation",
+        "topic_cluster": 0,
+        "mechanism_category": "Surface Reaction & Interface",
+        "mechanism_assignment_method": "KMeans_topic_then_mechanism_constrained_interpretation",
+        "weight_provenance": "nested_grouped_cv_structure_only_literature"
+      },
+      {
+        "rule_id": "DMR0191",
+        "source_class": "data_mined_ml_rule",
+        "source_file": "structured_literature_rule_mining",
+        "target": "BET_favorable_association",
+        "rule_text": "A_B_compact_mean_tpsa > 50.51 AND overall_max_rdkit_rotatable_bonds > 2.5 AND A_B_compact_absdiff_rigidity_index <= 0.234314",
+        "rule_expression": "A_B_compact_mean_tpsa > 50.51 AND overall_max_rdkit_rotatable_bonds > 2.5 AND A_B_compact_absdiff_rigidity_index <= 0.234314",
+        "predicate": {
+          "mode": "all",
+          "conditions": [
+            {
+              "feature": "A_B_compact_mean_tpsa",
+              "op": ">",
+              "value": 50.510000228881836
+            },
+            {
+              "feature": "overall_max_rdkit_rotatable_bonds",
+              "op": ">",
+              "value": 2.5
+            },
+            {
+              "feature": "A_B_compact_absdiff_rigidity_index",
+              "op": "<=",
+              "value": 0.2343137264251709
+            }
+          ]
+        },
+        "direction": "positive",
+        "weight": 0.019351013454199942,
+        "support_n": 131.0,
+        "precision": 0.7709923664122137,
+        "recall": 0.2837078651685393,
+        "coverage": 0.162531017369727,
+        "lift": 1.7455613688995624,
+        "bootstrap_stability": 1.0,
+        "rulefit_coefficient": null,
+        "statistical_status": "data_supported",
+        "accepted_for_compilation": true,
+        "compilation_status": "compiled",
+        "legacy_mechanism_label": "Surface Reaction & Interface Tool",
+        "chemistry_review_status": "requires_mechanism_interpretation",
+        "topic_cluster": 0,
+        "mechanism_category": "Surface Reaction & Interface",
+        "mechanism_assignment_method": "KMeans_topic_then_mechanism_constrained_interpretation",
+        "weight_provenance": "nested_grouped_cv_structure_only_literature"
+      },
+      {
+        "rule_id": "DMR0193",
+        "source_class": "data_mined_ml_rule",
+        "source_file": "structured_literature_rule_mining",
+        "target": "BET_favorable_association",
+        "rule_text": "A_B_mean_tpsa > 50.51 AND overall_max_rdkit_rotatable_bonds > 2.5 AND A_B_compact_absdiff_rigidity_index <= 0.234314",
+        "rule_expression": "A_B_mean_tpsa > 50.51 AND overall_max_rdkit_rotatable_bonds > 2.5 AND A_B_compact_absdiff_rigidity_index <= 0.234314",
+        "predicate": {
+          "mode": "all",
+          "conditions": [
+            {
+              "feature": "A_B_mean_tpsa",
+              "op": ">",
+              "value": 50.510000228881836
+            },
+            {
+              "feature": "overall_max_rdkit_rotatable_bonds",
+              "op": ">",
+              "value": 2.5
+            },
+            {
+              "feature": "A_B_compact_absdiff_rigidity_index",
+              "op": "<=",
+              "value": 0.2343137264251709
+            }
+          ]
+        },
+        "direction": "positive",
+        "weight": 0.019351013454199942,
+        "support_n": 131.0,
+        "precision": 0.7709923664122137,
+        "recall": 0.2837078651685393,
+        "coverage": 0.162531017369727,
+        "lift": 1.7455613688995624,
+        "bootstrap_stability": 1.0,
+        "rulefit_coefficient": null,
+        "statistical_status": "data_supported",
+        "accepted_for_compilation": true,
+        "compilation_status": "compiled",
+        "legacy_mechanism_label": "Surface Reaction & Interface Tool",
+        "chemistry_review_status": "requires_mechanism_interpretation",
+        "topic_cluster": 0,
+        "mechanism_category": "Surface Reaction & Interface",
+        "mechanism_assignment_method": "KMeans_topic_then_mechanism_constrained_interpretation",
+        "weight_provenance": "nested_grouped_cv_structure_only_literature"
+      },
+      {
+        "rule_id": "DMR0196",
+        "source_class": "data_mined_ml_rule",
+        "source_file": "structured_literature_rule_mining",
+        "target": "BET_favorable_association",
+        "rule_text": "A_B_mean_tpsa > 50.51 AND overall_max_rdkit_rotatable_bonds > 2.5 AND A_B_compact_conjugation_match > 0.765686",
+        "rule_expression": "A_B_mean_tpsa > 50.51 AND overall_max_rdkit_rotatable_bonds > 2.5 AND A_B_compact_conjugation_match > 0.765686",
+        "predicate": {
+          "mode": "all",
+          "conditions": [
+            {
+              "feature": "A_B_mean_tpsa",
+              "op": ">",
+              "value": 50.510000228881836
+            },
+            {
+              "feature": "overall_max_rdkit_rotatable_bonds",
+              "op": ">",
+              "value": 2.5
+            },
+            {
+              "feature": "A_B_compact_conjugation_match",
+              "op": ">",
+              "value": 0.7656862735748291
+            }
+          ]
+        },
+        "direction": "positive",
+        "weight": 0.019351013454199942,
+        "support_n": 131.0,
+        "precision": 0.7709923664122137,
+        "recall": 0.2837078651685393,
+        "coverage": 0.162531017369727,
+        "lift": 1.7455613688995624,
+        "bootstrap_stability": 1.0,
+        "rulefit_coefficient": null,
+        "statistical_status": "data_supported",
+        "accepted_for_compilation": true,
+        "compilation_status": "compiled",
+        "legacy_mechanism_label": "Surface Reaction & Interface Tool",
+        "chemistry_review_status": "requires_mechanism_interpretation",
+        "topic_cluster": 0,
+        "mechanism_category": "Surface Reaction & Interface",
+        "mechanism_assignment_method": "KMeans_topic_then_mechanism_constrained_interpretation",
+        "weight_provenance": "nested_grouped_cv_structure_only_literature"
+      },
+      {
+        "rule_id": "DMR0198",
+        "source_class": "data_mined_ml_rule",
+        "source_file": "structured_literature_rule_mining",
+        "target": "BET_favorable_association",
+        "rule_text": "overall_mean_rdkit_tpsa > 50.51 AND overall_max_rdkit_rotatable_bonds > 2.5 AND A_B_compact_conjugation_match > 0.765686",
+        "rule_expression": "overall_mean_rdkit_tpsa > 50.51 AND overall_max_rdkit_rotatable_bonds > 2.5 AND A_B_compact_conjugation_match > 0.765686",
+        "predicate": {
+          "mode": "all",
+          "conditions": [
+            {
+              "feature": "overall_mean_rdkit_tpsa",
+              "op": ">",
+              "value": 50.510000228881836
+            },
+            {
+              "feature": "overall_max_rdkit_rotatable_bonds",
+              "op": ">",
+              "value": 2.5
+            },
+            {
+              "feature": "A_B_compact_conjugation_match",
+              "op": ">",
+              "value": 0.7656862735748291
+            }
+          ]
+        },
+        "direction": "positive",
+        "weight": 0.019351013454199942,
+        "support_n": 131.0,
+        "precision": 0.7709923664122137,
+        "recall": 0.2837078651685393,
+        "coverage": 0.162531017369727,
+        "lift": 1.7455613688995624,
+        "bootstrap_stability": 1.0,
+        "rulefit_coefficient": null,
+        "statistical_status": "data_supported",
+        "accepted_for_compilation": true,
+        "compilation_status": "compiled",
+        "legacy_mechanism_label": "Surface Reaction & Interface Tool",
+        "chemistry_review_status": "requires_mechanism_interpretation",
+        "topic_cluster": 0,
+        "mechanism_category": "Surface Reaction & Interface",
+        "mechanism_assignment_method": "KMeans_topic_then_mechanism_constrained_interpretation",
+        "weight_provenance": "nested_grouped_cv_structure_only_literature"
+      },
+      {
+        "rule_id": "DMR0199",
+        "source_class": "data_mined_ml_rule",
+        "source_file": "structured_literature_rule_mining",
+        "target": "BET_favorable_association",
+        "rule_text": "overall_sum_rdkit_tpsa > 101.02 AND overall_max_rdkit_rotatable_bonds > 2.5 AND A_B_compact_absdiff_rigidity_index <= 0.234314",
+        "rule_expression": "overall_sum_rdkit_tpsa > 101.02 AND overall_max_rdkit_rotatable_bonds > 2.5 AND A_B_compact_absdiff_rigidity_index <= 0.234314",
+        "predicate": {
+          "mode": "all",
+          "conditions": [
+            {
+              "feature": "overall_sum_rdkit_tpsa",
+              "op": ">",
+              "value": 101.02000045776367
+            },
+            {
+              "feature": "overall_max_rdkit_rotatable_bonds",
+              "op": ">",
+              "value": 2.5
+            },
+            {
+              "feature": "A_B_compact_absdiff_rigidity_index",
+              "op": "<=",
+              "value": 0.2343137264251709
+            }
+          ]
+        },
+        "direction": "positive",
+        "weight": 0.019351013454199942,
+        "support_n": 131.0,
+        "precision": 0.7709923664122137,
+        "recall": 0.2837078651685393,
+        "coverage": 0.162531017369727,
+        "lift": 1.7455613688995624,
+        "bootstrap_stability": 1.0,
+        "rulefit_coefficient": null,
+        "statistical_status": "data_supported",
+        "accepted_for_compilation": true,
+        "compilation_status": "compiled",
+        "legacy_mechanism_label": "Surface Reaction & Interface Tool",
+        "chemistry_review_status": "requires_mechanism_interpretation",
+        "topic_cluster": 0,
+        "mechanism_category": "Surface Reaction & Interface",
+        "mechanism_assignment_method": "KMeans_topic_then_mechanism_constrained_interpretation",
+        "weight_provenance": "nested_grouped_cv_structure_only_literature"
+      },
+      {
+        "rule_id": "DMR0202",
+        "source_class": "data_mined_ml_rule",
+        "source_file": "structured_literature_rule_mining",
+        "target": "BET_favorable_association",
+        "rule_text": "overall_sum_rdkit_tpsa > 101.02 AND overall_max_rdkit_rotatable_bonds > 2.5 AND A_B_compact_conjugation_match > 0.765686",
+        "rule_expression": "overall_sum_rdkit_tpsa > 101.02 AND overall_max_rdkit_rotatable_bonds > 2.5 AND A_B_compact_conjugation_match > 0.765686",
+        "predicate": {
+          "mode": "all",
+          "conditions": [
+            {
+              "feature": "overall_sum_rdkit_tpsa",
+              "op": ">",
+              "value": 101.02000045776367
+            },
+            {
+              "feature": "overall_max_rdkit_rotatable_bonds",
+              "op": ">",
+              "value": 2.5
+            },
+            {
+              "feature": "A_B_compact_conjugation_match",
+              "op": ">",
+              "value": 0.7656862735748291
+            }
+          ]
+        },
+        "direction": "positive",
+        "weight": 0.019351013454199942,
+        "support_n": 131.0,
+        "precision": 0.7709923664122137,
+        "recall": 0.2837078651685393,
+        "coverage": 0.162531017369727,
+        "lift": 1.7455613688995624,
+        "bootstrap_stability": 1.0,
+        "rulefit_coefficient": null,
+        "statistical_status": "data_supported",
+        "accepted_for_compilation": true,
+        "compilation_status": "compiled",
+        "legacy_mechanism_label": "Surface Reaction & Interface Tool",
+        "chemistry_review_status": "requires_mechanism_interpretation",
+        "topic_cluster": 0,
+        "mechanism_category": "Surface Reaction & Interface",
+        "mechanism_assignment_method": "KMeans_topic_then_mechanism_constrained_interpretation",
+        "weight_provenance": "nested_grouped_cv_structure_only_literature"
+      },
+      {
+        "rule_id": "DMR0209",
+        "source_class": "data_mined_ml_rule",
+        "source_file": "structured_literature_rule_mining",
+        "target": "color_favorable_association",
+        "rule_text": "A_B_compact_mean_aromatic_atom_fraction > 0.625146 AND A_B_compact_total_donor_score > 0.5 AND A_B_mean_ring_count > 3.25",
+        "rule_expression": "A_B_compact_mean_aromatic_atom_fraction > 0.625146 AND A_B_compact_total_donor_score > 0.5 AND A_B_mean_ring_count > 3.25",
+        "predicate": {
+          "mode": "all",
+          "conditions": [
+            {
+              "feature": "A_B_compact_mean_aromatic_atom_fraction",
+              "op": ">",
+              "value": 0.625146359205246
+            },
+            {
+              "feature": "A_B_compact_total_donor_score",
+              "op": ">",
+              "value": 0.5
+            },
+            {
+              "feature": "A_B_mean_ring_count",
+              "op": ">",
+              "value": 3.25
+            }
+          ]
+        },
+        "direction": "positive",
+        "weight": 0.060111451680837216,
+        "support_n": 55.0,
+        "precision": 0.5636363636363636,
+        "recall": 0.1573604060913705,
+        "coverage": 0.0956521739130434,
+        "lift": 1.6451315182279649,
+        "bootstrap_stability": 1.0,
+        "rulefit_coefficient": null,
+        "statistical_status": "data_supported",
+        "accepted_for_compilation": true,
+        "compilation_status": "compiled",
+        "legacy_mechanism_label": "Light Harvesting Tool",
+        "chemistry_review_status": "requires_mechanism_interpretation",
+        "topic_cluster": 1,
+        "mechanism_category": "Light Harvesting",
+        "mechanism_assignment_method": "KMeans_topic_then_mechanism_constrained_interpretation",
+        "weight_provenance": "nested_grouped_cv_structure_only_literature"
+      },
+      {
+        "rule_id": "DMR0215",
+        "source_class": "data_mined_ml_rule",
+        "source_file": "structured_literature_rule_mining",
+        "target": "color_favorable_association",
+        "rule_text": "A_B_compact_mean_aromatic_atom_fraction > 0.625146 AND A_B_compact_total_donor_score > 0.5 AND overall_mean_rdkit_ring_count > 3.25",
+        "rule_expression": "A_B_compact_mean_aromatic_atom_fraction > 0.625146 AND A_B_compact_total_donor_score > 0.5 AND overall_mean_rdkit_ring_count > 3.25",
+        "predicate": {
+          "mode": "all",
+          "conditions": [
+            {
+              "feature": "A_B_compact_mean_aromatic_atom_fraction",
+              "op": ">",
+              "value": 0.625146359205246
+            },
+            {
+              "feature": "A_B_compact_total_donor_score",
+              "op": ">",
+              "value": 0.5
+            },
+            {
+              "feature": "overall_mean_rdkit_ring_count",
+              "op": ">",
+              "value": 3.25
+            }
+          ]
+        },
+        "direction": "positive",
+        "weight": 0.060111451680837216,
+        "support_n": 55.0,
+        "precision": 0.5636363636363636,
+        "recall": 0.1573604060913705,
+        "coverage": 0.0956521739130434,
+        "lift": 1.6451315182279649,
+        "bootstrap_stability": 1.0,
+        "rulefit_coefficient": null,
+        "statistical_status": "data_supported",
+        "accepted_for_compilation": true,
+        "compilation_status": "compiled",
+        "legacy_mechanism_label": "Light Harvesting Tool",
+        "chemistry_review_status": "requires_mechanism_interpretation",
+        "topic_cluster": 1,
+        "mechanism_category": "Light Harvesting",
+        "mechanism_assignment_method": "KMeans_topic_then_mechanism_constrained_interpretation",
+        "weight_provenance": "nested_grouped_cv_structure_only_literature"
+      },
+      {
+        "rule_id": "DMR0222",
+        "source_class": "data_mined_ml_rule",
+        "source_file": "structured_literature_rule_mining",
+        "target": "color_favorable_association",
+        "rule_text": "A_B_compact_mean_rigidity_index > 0.625146 AND A_B_compact_total_donor_score > 0.5 AND A_B_mean_ring_count > 3.25",
+        "rule_expression": "A_B_compact_mean_rigidity_index > 0.625146 AND A_B_compact_total_donor_score > 0.5 AND A_B_mean_ring_count > 3.25",
+        "predicate": {
+          "mode": "all",
+          "conditions": [
+            {
+              "feature": "A_B_compact_mean_rigidity_index",
+              "op": ">",
+              "value": 0.625146359205246
+            },
+            {
+              "feature": "A_B_compact_total_donor_score",
+              "op": ">",
+              "value": 0.5
+            },
+            {
+              "feature": "A_B_mean_ring_count",
+              "op": ">",
+              "value": 3.25
+            }
+          ]
+        },
+        "direction": "positive",
+        "weight": 0.060111451680837216,
+        "support_n": 55.0,
+        "precision": 0.5636363636363636,
+        "recall": 0.1573604060913705,
+        "coverage": 0.0956521739130434,
+        "lift": 1.6451315182279649,
+        "bootstrap_stability": 1.0,
+        "rulefit_coefficient": null,
+        "statistical_status": "data_supported",
+        "accepted_for_compilation": true,
+        "compilation_status": "compiled",
+        "legacy_mechanism_label": "Framework Formation Tool",
+        "chemistry_review_status": "requires_mechanism_interpretation",
+        "topic_cluster": 2,
+        "mechanism_category": "Light Harvesting",
+        "mechanism_assignment_method": "KMeans_topic_then_mechanism_constrained_interpretation",
+        "weight_provenance": "nested_grouped_cv_structure_only_literature"
+      },
+      {
+        "rule_id": "DMR0228",
+        "source_class": "data_mined_ml_rule",
+        "source_file": "structured_literature_rule_mining",
+        "target": "color_favorable_association",
+        "rule_text": "A_B_compact_mean_rigidity_index > 0.625146 AND A_B_compact_total_donor_score > 0.5 AND overall_mean_rdkit_ring_count > 3.25",
+        "rule_expression": "A_B_compact_mean_rigidity_index > 0.625146 AND A_B_compact_total_donor_score > 0.5 AND overall_mean_rdkit_ring_count > 3.25",
+        "predicate": {
+          "mode": "all",
+          "conditions": [
+            {
+              "feature": "A_B_compact_mean_rigidity_index",
+              "op": ">",
+              "value": 0.625146359205246
+            },
+            {
+              "feature": "A_B_compact_total_donor_score",
+              "op": ">",
+              "value": 0.5
+            },
+            {
+              "feature": "overall_mean_rdkit_ring_count",
+              "op": ">",
+              "value": 3.25
+            }
+          ]
+        },
+        "direction": "positive",
+        "weight": 0.060111451680837216,
+        "support_n": 55.0,
+        "precision": 0.5636363636363636,
+        "recall": 0.1573604060913705,
+        "coverage": 0.0956521739130434,
+        "lift": 1.6451315182279649,
+        "bootstrap_stability": 1.0,
+        "rulefit_coefficient": null,
+        "statistical_status": "data_supported",
+        "accepted_for_compilation": true,
+        "compilation_status": "compiled",
+        "legacy_mechanism_label": "Framework Formation Tool",
+        "chemistry_review_status": "requires_mechanism_interpretation",
+        "topic_cluster": 2,
+        "mechanism_category": "Light Harvesting",
+        "mechanism_assignment_method": "KMeans_topic_then_mechanism_constrained_interpretation",
+        "weight_provenance": "nested_grouped_cv_structure_only_literature"
+      },
+      {
+        "rule_id": "DMR0234",
+        "source_class": "data_mined_ml_rule",
+        "source_file": "structured_literature_rule_mining",
+        "target": "color_favorable_association",
+        "rule_text": "A_B_compact_mean_aromatic_atom_fraction > 0.625146 AND A_B_compact_total_donor_score > 0.5 AND overall_sum_rdkit_ring_count > 6.5",
+        "rule_expression": "A_B_compact_mean_aromatic_atom_fraction > 0.625146 AND A_B_compact_total_donor_score > 0.5 AND overall_sum_rdkit_ring_count > 6.5",
+        "predicate": {
+          "mode": "all",
+          "conditions": [
+            {
+              "feature": "A_B_compact_mean_aromatic_atom_fraction",
+              "op": ">",
+              "value": 0.625146359205246
+            },
+            {
+              "feature": "A_B_compact_total_donor_score",
+              "op": ">",
+              "value": 0.5
+            },
+            {
+              "feature": "overall_sum_rdkit_ring_count",
+              "op": ">",
+              "value": 6.5
+            }
+          ]
+        },
+        "direction": "positive",
+        "weight": 0.060111451680837216,
+        "support_n": 55.0,
+        "precision": 0.5636363636363636,
+        "recall": 0.1573604060913705,
+        "coverage": 0.0956521739130434,
+        "lift": 1.6451315182279649,
+        "bootstrap_stability": 1.0,
+        "rulefit_coefficient": null,
+        "statistical_status": "data_supported",
+        "accepted_for_compilation": true,
+        "compilation_status": "compiled",
+        "legacy_mechanism_label": "Light Harvesting Tool",
+        "chemistry_review_status": "requires_mechanism_interpretation",
+        "topic_cluster": 1,
+        "mechanism_category": "Light Harvesting",
+        "mechanism_assignment_method": "KMeans_topic_then_mechanism_constrained_interpretation",
+        "weight_provenance": "nested_grouped_cv_structure_only_literature"
+      },
+      {
+        "rule_id": "DMR0240",
+        "source_class": "data_mined_ml_rule",
+        "source_file": "structured_literature_rule_mining",
+        "target": "color_favorable_association",
+        "rule_text": "A_B_compact_mean_rigidity_index > 0.625146 AND A_B_compact_total_donor_score > 0.5 AND overall_sum_rdkit_ring_count > 6.5",
+        "rule_expression": "A_B_compact_mean_rigidity_index > 0.625146 AND A_B_compact_total_donor_score > 0.5 AND overall_sum_rdkit_ring_count > 6.5",
+        "predicate": {
+          "mode": "all",
+          "conditions": [
+            {
+              "feature": "A_B_compact_mean_rigidity_index",
+              "op": ">",
+              "value": 0.625146359205246
+            },
+            {
+              "feature": "A_B_compact_total_donor_score",
+              "op": ">",
+              "value": 0.5
+            },
+            {
+              "feature": "overall_sum_rdkit_ring_count",
+              "op": ">",
+              "value": 6.5
+            }
+          ]
+        },
+        "direction": "positive",
+        "weight": 0.060111451680837216,
+        "support_n": 55.0,
+        "precision": 0.5636363636363636,
+        "recall": 0.1573604060913705,
+        "coverage": 0.0956521739130434,
+        "lift": 1.6451315182279649,
+        "bootstrap_stability": 1.0,
+        "rulefit_coefficient": null,
+        "statistical_status": "data_supported",
+        "accepted_for_compilation": true,
+        "compilation_status": "compiled",
+        "legacy_mechanism_label": "Framework Formation Tool",
+        "chemistry_review_status": "requires_mechanism_interpretation",
+        "topic_cluster": 2,
+        "mechanism_category": "Light Harvesting",
+        "mechanism_assignment_method": "KMeans_topic_then_mechanism_constrained_interpretation",
+        "weight_provenance": "nested_grouped_cv_structure_only_literature"
+      },
+      {
+        "rule_id": "DMR0243",
+        "source_class": "data_mined_ml_rule",
+        "source_file": "structured_literature_rule_mining",
+        "target": "crystallinity_favorable_association",
+        "rule_text": "overall_iupac_motif_sub_halogen_count <= 0.5 AND A_rdkit_rotatable_bonds > 2.5 AND A_B_ratio_rotatable_bonds <= 1.41667",
+        "rule_expression": "overall_iupac_motif_sub_halogen_count <= 0.5 AND A_rdkit_rotatable_bonds > 2.5 AND A_B_ratio_rotatable_bonds <= 1.41667",
+        "predicate": {
+          "mode": "all",
+          "conditions": [
+            {
+              "feature": "overall_iupac_motif_sub_halogen_count",
+              "op": "<=",
+              "value": 0.5
+            },
+            {
+              "feature": "A_rdkit_rotatable_bonds",
+              "op": ">",
+              "value": 2.5
+            },
+            {
+              "feature": "A_B_ratio_rotatable_bonds",
+              "op": "<=",
+              "value": 1.4166666865348816
+            }
+          ]
+        },
+        "direction": "positive",
+        "weight": 0.24455945179335867,
+        "support_n": 249.0,
+        "precision": 0.9196787148594378,
+        "recall": 0.5350467289719626,
+        "coverage": 0.2362428842504743,
+        "lift": 2.2648162744435685,
+        "bootstrap_stability": 1.0,
+        "rulefit_coefficient": null,
+        "statistical_status": "data_supported",
+        "accepted_for_compilation": true,
+        "compilation_status": "compiled",
+        "legacy_mechanism_label": "Unassigned / coverage gap",
+        "chemistry_review_status": "requires_mechanism_interpretation",
+        "topic_cluster": 2,
+        "mechanism_category": "Charge Transport & Separation",
+        "mechanism_assignment_method": "KMeans_topic_then_mechanism_constrained_interpretation",
+        "weight_provenance": "nested_grouped_cv_structure_only_literature"
+      },
+      {
+        "rule_id": "DMR0244",
+        "source_class": "data_mined_ml_rule",
+        "source_file": "structured_literature_rule_mining",
+        "target": "crystallinity_favorable_association",
+        "rule_text": "overall_iupac_motif_sub_halogen_count <= 0.5 AND A_rdkit_rotatable_bonds > 2.5 AND A_B_ratio_rotatable_bonds > 1.41667",
+        "rule_expression": "overall_iupac_motif_sub_halogen_count <= 0.5 AND A_rdkit_rotatable_bonds > 2.5 AND A_B_ratio_rotatable_bonds > 1.41667",
+        "predicate": {
+          "mode": "all",
+          "conditions": [
+            {
+              "feature": "overall_iupac_motif_sub_halogen_count",
+              "op": "<=",
+              "value": 0.5
+            },
+            {
+              "feature": "A_rdkit_rotatable_bonds",
+              "op": ">",
+              "value": 2.5
+            },
+            {
+              "feature": "A_B_ratio_rotatable_bonds",
+              "op": ">",
+              "value": 1.4166666865348816
+            }
+          ]
+        },
+        "direction": "positive",
+        "weight": 0.21372661222658457,
+        "support_n": 131.0,
+        "precision": 0.6870229007633588,
+        "recall": 0.2102803738317757,
+        "coverage": 0.1242884250474383,
+        "lift": 1.6918741528144396,
+        "bootstrap_stability": 1.0,
+        "rulefit_coefficient": null,
+        "statistical_status": "data_supported",
+        "accepted_for_compilation": true,
+        "compilation_status": "compiled",
+        "legacy_mechanism_label": "Unassigned / coverage gap",
+        "chemistry_review_status": "requires_mechanism_interpretation",
+        "topic_cluster": 2,
+        "mechanism_category": "Charge Transport & Separation",
+        "mechanism_assignment_method": "KMeans_topic_then_mechanism_constrained_interpretation",
+        "weight_provenance": "nested_grouped_cv_structure_only_literature"
+      },
+      {
+        "rule_id": "DMR0250",
+        "source_class": "data_mined_ml_rule",
+        "source_file": "structured_literature_rule_mining",
+        "target": "crystallinity_favorable_association",
+        "rule_text": "overall_iupac_motif_sub_halogen_count <= 0.5 AND A_compact_rotatable_bonds > 2.5 AND A_B_ratio_rotatable_bonds <= 1.41667",
+        "rule_expression": "overall_iupac_motif_sub_halogen_count <= 0.5 AND A_compact_rotatable_bonds > 2.5 AND A_B_ratio_rotatable_bonds <= 1.41667",
+        "predicate": {
+          "mode": "all",
+          "conditions": [
+            {
+              "feature": "overall_iupac_motif_sub_halogen_count",
+              "op": "<=",
+              "value": 0.5
+            },
+            {
+              "feature": "A_compact_rotatable_bonds",
+              "op": ">",
+              "value": 2.5
+            },
+            {
+              "feature": "A_B_ratio_rotatable_bonds",
+              "op": "<=",
+              "value": 1.4166666865348816
+            }
+          ]
+        },
+        "direction": "positive",
+        "weight": 0.24455945179335867,
+        "support_n": 249.0,
+        "precision": 0.9196787148594378,
+        "recall": 0.5350467289719626,
+        "coverage": 0.2362428842504743,
+        "lift": 2.2648162744435685,
+        "bootstrap_stability": 1.0,
+        "rulefit_coefficient": null,
+        "statistical_status": "data_supported",
+        "accepted_for_compilation": true,
+        "compilation_status": "compiled",
+        "legacy_mechanism_label": "Unassigned / coverage gap",
+        "chemistry_review_status": "requires_mechanism_interpretation",
+        "topic_cluster": 2,
+        "mechanism_category": "Charge Transport & Separation",
+        "mechanism_assignment_method": "KMeans_topic_then_mechanism_constrained_interpretation",
+        "weight_provenance": "nested_grouped_cv_structure_only_literature"
+      },
+      {
+        "rule_id": "DMR0251",
+        "source_class": "data_mined_ml_rule",
+        "source_file": "structured_literature_rule_mining",
+        "target": "crystallinity_favorable_association",
+        "rule_text": "overall_iupac_motif_sub_halogen_count <= 0.5 AND A_compact_rotatable_bonds > 2.5 AND A_B_ratio_rotatable_bonds > 1.41667",
+        "rule_expression": "overall_iupac_motif_sub_halogen_count <= 0.5 AND A_compact_rotatable_bonds > 2.5 AND A_B_ratio_rotatable_bonds > 1.41667",
+        "predicate": {
+          "mode": "all",
+          "conditions": [
+            {
+              "feature": "overall_iupac_motif_sub_halogen_count",
+              "op": "<=",
+              "value": 0.5
+            },
+            {
+              "feature": "A_compact_rotatable_bonds",
+              "op": ">",
+              "value": 2.5
+            },
+            {
+              "feature": "A_B_ratio_rotatable_bonds",
+              "op": ">",
+              "value": 1.4166666865348816
+            }
+          ]
+        },
+        "direction": "positive",
+        "weight": 0.21372661222658457,
+        "support_n": 131.0,
+        "precision": 0.6870229007633588,
+        "recall": 0.2102803738317757,
+        "coverage": 0.1242884250474383,
+        "lift": 1.6918741528144396,
+        "bootstrap_stability": 1.0,
+        "rulefit_coefficient": null,
+        "statistical_status": "data_supported",
+        "accepted_for_compilation": true,
+        "compilation_status": "compiled",
+        "legacy_mechanism_label": "Unassigned / coverage gap",
+        "chemistry_review_status": "requires_mechanism_interpretation",
+        "topic_cluster": 2,
+        "mechanism_category": "Charge Transport & Separation",
+        "mechanism_assignment_method": "KMeans_topic_then_mechanism_constrained_interpretation",
+        "weight_provenance": "nested_grouped_cv_structure_only_literature"
+      },
+      {
+        "rule_id": "M001",
+        "source_class": "expert_mechanism_reference",
+        "source_file": "TOOL_RULES_ONLY_FOR_CHEMISTRY_EXPERTS.md",
+        "target": "mechanism_reference",
+        "rule_text": "monomer.A 为醛基单体、monomer.B 为氨基单体，满足 imine COF 缩合的官能团互补。",
+        "rule_expression": "monomer.A 为醛基单体、monomer.B 为氨基单体，满足 imine COF 缩合的官能团互补。",
+        "predicate": {
+          "mode": "all",
+          "conditions": [
+            {
+              "feature": "A_compact_formyl_count",
+              "op": ">",
+              "value": 0
+            },
+            {
+              "feature": "B_compact_amine_count",
+              "op": ">",
+              "value": 0
+            }
+          ]
+        },
+        "direction": "正向支持",
+        "weight": 0.9184436440939545,
+        "support_n": null,
+        "precision": null,
+        "recall": null,
+        "coverage": null,
+        "lift": null,
+        "bootstrap_stability": null,
+        "rulefit_coefficient": null,
+        "statistical_status": "not_applicable_reference_evidence",
+        "accepted_for_compilation": true,
+        "compilation_status": "compiled",
+        "legacy_mechanism_label": "Framework Formation Tool",
+        "chemistry_review_status": "reference_supported_requires_provenance_label",
+        "topic_cluster": 3,
+        "mechanism_category": "Framework Formation",
+        "mechanism_assignment_method": "KMeans_topic_then_mechanism_constrained_interpretation",
+        "weight_provenance": "nested_grouped_cv_structure_only_literature"
+      },
+      {
+        "rule_id": "M008",
+        "source_class": "expert_mechanism_reference",
+        "source_file": "TOOL_RULES_ONLY_FOR_CHEMISTRY_EXPERTS.md",
+        "target": "mechanism_reference",
+        "rule_text": "醛基端与氨基端均为多连接刚性节点，属于双高连接度 COF 拓扑组合，有利于形成周期网络而非低维聚合物。",
+        "rule_expression": "醛基端与氨基端均为多连接刚性节点，属于双高连接度 COF 拓扑组合，有利于形成周期网络而非低维聚合物。",
+        "predicate": {
+          "mode": "all",
+          "conditions": [
+            {
+              "feature": "A_B_compact_topicity_match",
+              "op": ">=",
+              "value": 0.75
+            },
+            {
+              "feature": "A_B_compact_mean_rigidity_index",
+              "op": ">=",
+              "value": 0.6
+            }
+          ]
+        },
+        "direction": "正向支持",
+        "weight": 0.05597851203227685,
+        "support_n": null,
+        "precision": null,
+        "recall": null,
+        "coverage": null,
+        "lift": null,
+        "bootstrap_stability": null,
+        "rulefit_coefficient": null,
+        "statistical_status": "not_applicable_reference_evidence",
+        "accepted_for_compilation": true,
+        "compilation_status": "compiled",
+        "legacy_mechanism_label": "Framework Formation Tool",
+        "chemistry_review_status": "reference_supported_requires_provenance_label",
+        "topic_cluster": 3,
+        "mechanism_category": "Framework Formation",
+        "mechanism_assignment_method": "KMeans_topic_then_mechanism_constrained_interpretation",
+        "weight_provenance": "nested_grouped_cv_structure_only_literature"
+      },
+      {
+        "rule_id": "C003",
+        "source_class": "expert_mechanism_reference",
+        "source_file": "TOOL_RULES_ONLY_FOR_CHEMISTRY_EXPERTS.md",
+        "target": "mechanism_reference",
+        "rule_text": "高连接度、刚性芳香面和对称性降低拓扑无序。",
+        "rule_expression": "高连接度、刚性芳香面和对称性降低拓扑无序。",
+        "predicate": {
+          "mode": "all",
+          "conditions": [
+            {
+              "feature": "A_B_compact_mean_rigidity_index",
+              "op": ">=",
+              "value": 0.6
+            },
+            {
+              "feature": "A_B_compact_topicity_match",
+              "op": ">=",
+              "value": 0.5
+            }
+          ]
+        },
+        "direction": "正向支持",
+        "weight": 0.05597851203227685,
+        "support_n": null,
+        "precision": null,
+        "recall": null,
+        "coverage": null,
+        "lift": null,
+        "bootstrap_stability": null,
+        "rulefit_coefficient": null,
+        "statistical_status": "not_applicable_reference_evidence",
+        "accepted_for_compilation": true,
+        "compilation_status": "compiled",
+        "legacy_mechanism_label": "Framework Formation Tool",
+        "chemistry_review_status": "reference_supported_requires_provenance_label",
+        "topic_cluster": 3,
+        "mechanism_category": "Framework Formation",
+        "mechanism_assignment_method": "KMeans_topic_then_mechanism_constrained_interpretation",
+        "weight_provenance": "nested_grouped_cv_structure_only_literature"
+      },
+      {
+        "rule_id": "C005",
+        "source_class": "expert_mechanism_reference",
+        "source_file": "TOOL_RULES_ONLY_FOR_CHEMISTRY_EXPERTS.md",
+        "target": "mechanism_reference",
+        "rule_text": "芘、三联苯、卟啉/酞菁、吩嗪或 RDKit 大芳香面等平面 π 堆积代理，有利于层间取向和衍射有序。",
+        "rule_expression": "芘、三联苯、卟啉/酞菁、吩嗪或 RDKit 大芳香面等平面 π 堆积代理，有利于层间取向和衍射有序。",
+        "predicate": {
+          "mode": "any",
+          "conditions": [
+            {
+              "feature": "overall_iupac_motif_donor_pyrene_count",
+              "op": ">",
+              "value": 0
+            },
+            {
+              "feature": "overall_iupac_motif_macrocycle_porphyrin_count",
+              "op": ">",
+              "value": 0
+            },
+            {
+              "feature": "A_B_compact_mean_aromatic_atom_fraction",
+              "op": ">=",
+              "value": 0.6
+            }
+          ]
+        },
+        "direction": "正向支持",
+        "weight": 0.2954331269325505,
+        "support_n": null,
+        "precision": null,
+        "recall": null,
+        "coverage": null,
+        "lift": null,
+        "bootstrap_stability": null,
+        "rulefit_coefficient": null,
+        "statistical_status": "not_applicable_reference_evidence",
+        "accepted_for_compilation": true,
+        "compilation_status": "compiled",
+        "legacy_mechanism_label": "Framework Formation Tool",
+        "chemistry_review_status": "reference_supported_requires_provenance_label",
+        "topic_cluster": 3,
+        "mechanism_category": "Framework Formation",
+        "mechanism_assignment_method": "KMeans_topic_then_mechanism_constrained_interpretation",
+        "weight_provenance": "nested_grouped_cv_structure_only_literature"
+      },
+      {
+        "rule_id": "BG004",
+        "source_class": "expert_mechanism_reference",
+        "source_file": "TOOL_RULES_ONLY_FOR_CHEMISTRY_EXPERTS.md",
+        "target": "mechanism_reference",
+        "rule_text": "fluorene/carbazole/pyrene/triphenylamine/TPE 等强给体提供电子补偿。",
+        "rule_expression": "fluorene/carbazole/pyrene/triphenylamine/TPE 等强给体提供电子补偿。",
+        "predicate": {
+          "mode": "all",
+          "conditions": [
+            {
+              "feature": "A_B_compact_total_donor_score",
+              "op": ">",
+              "value": 0
+            }
+          ]
+        },
+        "direction": "正向支持",
+        "weight": 0.3858946830642992,
+        "support_n": null,
+        "precision": null,
+        "recall": null,
+        "coverage": null,
+        "lift": null,
+        "bootstrap_stability": null,
+        "rulefit_coefficient": null,
+        "statistical_status": "not_applicable_reference_evidence",
+        "accepted_for_compilation": true,
+        "compilation_status": "compiled",
+        "legacy_mechanism_label": "Light Harvesting Tool",
+        "chemistry_review_status": "reference_supported_requires_provenance_label",
+        "topic_cluster": 3,
+        "mechanism_category": "Framework Formation",
+        "mechanism_assignment_method": "KMeans_topic_then_mechanism_constrained_interpretation",
+        "weight_provenance": "nested_grouped_cv_structure_only_literature"
+      },
+      {
+        "rule_id": "BG007",
+        "source_class": "expert_mechanism_reference",
+        "source_file": "TOOL_RULES_ONLY_FOR_CHEMISTRY_EXPERTS.md",
+        "target": "mechanism_reference",
+        "rule_text": "N/S/O 杂原子富集受体与给体配对，可微调 HOMO/LUMO 并增强可见光电荷转移。",
+        "rule_expression": "N/S/O 杂原子富集受体与给体配对，可微调 HOMO/LUMO 并增强可见光电荷转移。",
+        "predicate": {
+          "mode": "all",
+          "conditions": [
+            {
+              "feature": "A_B_compact_mean_hetero_fraction",
+              "op": ">=",
+              "value": 0.15
+            }
+          ]
+        },
+        "direction": "正向支持",
+        "weight": 0.13305286225904858,
+        "support_n": null,
+        "precision": null,
+        "recall": null,
+        "coverage": null,
+        "lift": null,
+        "bootstrap_stability": null,
+        "rulefit_coefficient": null,
+        "statistical_status": "not_applicable_reference_evidence",
+        "accepted_for_compilation": true,
+        "compilation_status": "compiled",
+        "legacy_mechanism_label": "Light Harvesting Tool",
+        "chemistry_review_status": "reference_supported_requires_provenance_label",
+        "topic_cluster": 2,
+        "mechanism_category": "Charge Transport & Separation",
+        "mechanism_assignment_method": "KMeans_topic_then_mechanism_constrained_interpretation",
+        "weight_provenance": "nested_grouped_cv_structure_only_literature"
+      },
+      {
+        "rule_id": "BG101",
+        "source_class": "expert_mechanism_reference",
+        "source_file": "TOOL_RULES_ONLY_FOR_CHEMISTRY_EXPERTS.md",
+        "target": "mechanism_reference",
+        "rule_text": "anthracenedione/quinone 或 selenadiazole 作为结构风险受体，提示复合或电子结构不确定性。",
+        "rule_expression": "anthracenedione/quinone 或 selenadiazole 作为结构风险受体，提示复合或电子结构不确定性。",
+        "predicate": {
+          "mode": "any",
+          "conditions": [
+            {
+              "feature": "overall_iupac_motif_risk_quinone_count",
+              "op": ">",
+              "value": 0
+            },
+            {
+              "feature": "overall_iupac_motif_risk_selenadiazole_count",
+              "op": ">",
+              "value": 0
+            }
+          ]
+        },
+        "direction": "负向风险",
+        "weight": -0.014196069848193929,
+        "support_n": null,
+        "precision": null,
+        "recall": null,
+        "coverage": null,
+        "lift": null,
+        "bootstrap_stability": null,
+        "rulefit_coefficient": null,
+        "statistical_status": "not_applicable_reference_evidence",
+        "accepted_for_compilation": true,
+        "compilation_status": "compiled",
+        "legacy_mechanism_label": "Light Harvesting Tool",
+        "chemistry_review_status": "reference_supported_requires_provenance_label",
+        "topic_cluster": 2,
+        "mechanism_category": "Charge Transport & Separation",
+        "mechanism_assignment_method": "KMeans_topic_then_mechanism_constrained_interpretation",
+        "weight_provenance": "nested_grouped_cv_structure_only_literature"
+      },
+      {
+        "rule_id": "BET007",
+        "source_class": "expert_mechanism_reference",
+        "source_file": "TOOL_RULES_ONLY_FOR_CHEMISTRY_EXPERTS.md",
+        "target": "mechanism_reference",
+        "rule_text": "双多连接刚性节点组合有利于形成规则孔道和较高界面可达性，是 BET 保持的正向结构代理。",
+        "rule_expression": "双多连接刚性节点组合有利于形成规则孔道和较高界面可达性，是 BET 保持的正向结构代理。",
+        "predicate": {
+          "mode": "all",
+          "conditions": [
+            {
+              "feature": "A_B_compact_topicity_match",
+              "op": ">=",
+              "value": 0.75
+            },
+            {
+              "feature": "A_B_compact_mean_rigidity_index",
+              "op": ">=",
+              "value": 0.6
+            }
+          ]
+        },
+        "direction": "正向支持",
+        "weight": 0.05597851203227685,
+        "support_n": null,
+        "precision": null,
+        "recall": null,
+        "coverage": null,
+        "lift": null,
+        "bootstrap_stability": null,
+        "rulefit_coefficient": null,
+        "statistical_status": "not_applicable_reference_evidence",
+        "accepted_for_compilation": true,
+        "compilation_status": "compiled",
+        "legacy_mechanism_label": "Surface Reaction & Interface Tool",
+        "chemistry_review_status": "reference_supported_requires_provenance_label",
+        "topic_cluster": 0,
+        "mechanism_category": "Surface Reaction & Interface",
+        "mechanism_assignment_method": "KMeans_topic_then_mechanism_constrained_interpretation",
+        "weight_provenance": "nested_grouped_cv_structure_only_literature"
+      },
+      {
+        "rule_id": "EC002",
+        "source_class": "expert_mechanism_reference",
+        "source_file": "TOOL_RULES_ONLY_FOR_CHEMISTRY_EXPERTS.md",
+        "target": "mechanism_reference",
+        "rule_text": "Tier 2 - Core Family Member：单体组合至少包含 pyrene、TPE、quinoxaline、thiadiazole 四类核心基元之一，保留为核心电子家族成员。",
+        "rule_expression": "Tier 2 - Core Family Member：单体组合至少包含 pyrene、TPE、quinoxaline、thiadiazole 四类核心基元之一，保留为核心电子家族成员。",
+        "predicate": {
+          "mode": "any",
+          "conditions": [
+            {
+              "feature": "overall_iupac_motif_donor_pyrene_count",
+              "op": ">",
+              "value": 0
+            },
+            {
+              "feature": "overall_iupac_motif_donor_tpe_count",
+              "op": ">",
+              "value": 0
+            },
+            {
+              "feature": "overall_iupac_motif_acceptor_quinoxaline_count",
+              "op": ">",
+              "value": 0
+            },
+            {
+              "feature": "overall_iupac_motif_acceptor_btd_count",
+              "op": ">",
+              "value": 0
+            }
+          ]
+        },
+        "direction": "正向支持",
+        "weight": 0.055611113641472525,
+        "support_n": null,
+        "precision": null,
+        "recall": null,
+        "coverage": null,
+        "lift": null,
+        "bootstrap_stability": null,
+        "rulefit_coefficient": null,
+        "statistical_status": "not_applicable_reference_evidence",
+        "accepted_for_compilation": true,
+        "compilation_status": "compiled",
+        "legacy_mechanism_label": "Charge Transport & Separation Tool",
+        "chemistry_review_status": "reference_supported_requires_provenance_label",
+        "topic_cluster": 2,
+        "mechanism_category": "Charge Transport & Separation",
+        "mechanism_assignment_method": "KMeans_topic_then_mechanism_constrained_interpretation",
+        "weight_provenance": "nested_grouped_cv_structure_only_literature"
+      },
+      {
+        "rule_id": "M009",
+        "source_class": "expert_mechanism_reference",
+        "source_file": "TOOL_RULES_ONLY_FOR_CHEMISTRY_EXPERTS.md",
+        "target": "completed_reference_rule_compilation",
+        "rule_text": "四苯基苯/四芳基苯芳胺节点具备高对称多连接几何和刚性多苯骨架，是规则 COF 网络扩展的强正向单体代理。",
+        "rule_expression": "四苯基苯/四芳基苯芳胺节点具备高对称多连接几何和刚性多苯骨架，是规则 COF 网络扩展的强正向单体代理。",
+        "predicate": {
+          "mode": "all",
+          "conditions": [
+            {
+              "feature": "overall_iupac_motif_donor_triphenylamine_count",
+              "op": ">",
+              "value": 0
+            },
+            {
+              "feature": "overall_iupac_motif_topology_tetratopic_count",
+              "op": ">",
+              "value": 0
+            },
+            {
+              "feature": "A_B_compact_mean_rigidity_index",
+              "op": ">=",
+              "value": 0.75
+            }
+          ]
+        },
+        "direction": "正向支持",
+        "weight": 0.145803046854712,
+        "mechanism_category": "Framework Formation",
+        "compilation_status": "compiled_from_existing_reference_rule",
+        "predicate_boundary_provenance": "expert_operationalization_from_existing_rule_text",
+        "weight_provenance": "nested_grouped_cv_structure_only_literature"
+      },
+      {
+        "rule_id": "C006",
+        "source_class": "expert_mechanism_reference",
+        "source_file": "TOOL_RULES_ONLY_FOR_CHEMISTRY_EXPERTS.md",
+        "target": "completed_reference_rule_compilation",
+        "rule_text": "刚性三联苯/多苯芳胺节点具备高对称连接和较低构象自由度，可作为结晶和拓扑匹配的补充证据。",
+        "rule_expression": "刚性三联苯/多苯芳胺节点具备高对称连接和较低构象自由度，可作为结晶和拓扑匹配的补充证据。",
+        "predicate": {
+          "mode": "all",
+          "conditions": [
+            {
+              "feature": "overall_iupac_motif_donor_triphenylamine_count",
+              "op": ">",
+              "value": 0
+            },
+            {
+              "feature": "A_B_compact_mean_rigidity_index",
+              "op": ">=",
+              "value": 0.75
+            },
+            {
+              "feature": "overall_iupac_motif_topology_tetratopic_count",
+              "op": ">",
+              "value": 0
+            }
+          ]
+        },
+        "direction": "正向支持",
+        "weight": 0.145803046854712,
+        "mechanism_category": "Framework Formation",
+        "compilation_status": "compiled_from_existing_reference_rule",
+        "predicate_boundary_provenance": "expert_operationalization_from_existing_rule_text",
+        "weight_provenance": "nested_grouped_cv_structure_only_literature"
+      },
+      {
+        "rule_id": "BG102",
+        "source_class": "expert_mechanism_reference",
+        "source_file": "TOOL_RULES_ONLY_FOR_CHEMISTRY_EXPERTS.md",
+        "target": "completed_reference_rule_compilation",
+        "rule_text": "过密 BTD/carbazole/pyrene 或过强受体堆叠可能导致过窄带隙或复合风险。",
+        "rule_expression": "过密 BTD/carbazole/pyrene 或过强受体堆叠可能导致过窄带隙或复合风险。",
+        "predicate": {
+          "mode": "any_groups",
+          "groups": [
+            [
+              {
+                "feature": "overall_iupac_motif_acceptor_btd_count",
+                "op": ">",
+                "value": 0
+              },
+              {
+                "feature": "overall_iupac_motif_donor_carbazole_count",
+                "op": ">",
+                "value": 0
+              },
+              {
+                "feature": "overall_iupac_motif_donor_pyrene_count",
+                "op": ">",
+                "value": 0
+              }
+            ],
+            [
+              {
+                "feature": "A_B_compact_total_acceptor_score",
+                "op": ">",
+                "value": 1
+              },
+              {
+                "feature": "A_B_compact_mean_aromatic_atom_fraction",
+                "op": ">=",
+                "value": 0.75
+              }
+            ]
+          ]
+        },
+        "direction": "负向风险",
+        "weight": -0.23732593401798874,
+        "mechanism_category": "Light Harvesting",
+        "compilation_status": "compiled_from_existing_reference_rule",
+        "predicate_boundary_provenance": "expert_operationalization_from_existing_rule_text",
+        "weight_provenance": "nested_grouped_cv_structure_only_literature"
+      },
+      {
+        "rule_id": "BET006",
+        "source_class": "expert_mechanism_reference",
+        "source_file": "TOOL_RULES_ONLY_FOR_CHEMISTRY_EXPERTS.md",
+        "target": "completed_reference_rule_compilation",
+        "rule_text": "刚性三联苯/多苯芳胺节点兼具高连接度和较低柔性，可作为孔道保持和拓扑匹配的补充证据。",
+        "rule_expression": "刚性三联苯/多苯芳胺节点兼具高连接度和较低柔性，可作为孔道保持和拓扑匹配的补充证据。",
+        "predicate": {
+          "mode": "all",
+          "conditions": [
+            {
+              "feature": "overall_iupac_motif_donor_triphenylamine_count",
+              "op": ">",
+              "value": 0
+            },
+            {
+              "feature": "overall_iupac_motif_topology_tetratopic_count",
+              "op": ">",
+              "value": 0
+            },
+            {
+              "feature": "A_B_compact_mean_rigidity_index",
+              "op": ">=",
+              "value": 0.75
+            }
+          ]
+        },
+        "direction": "正向支持",
+        "weight": 0.145803046854712,
+        "mechanism_category": "Surface Reaction & Interface",
+        "compilation_status": "compiled_from_existing_reference_rule",
+        "predicate_boundary_provenance": "expert_operationalization_from_existing_rule_text",
+        "weight_provenance": "nested_grouped_cv_structure_only_literature"
+      }
+    ],
+    "scale_95pct": {
+      "Framework Formation": 1.213876771026505,
+      "Light Harvesting": 2.6716595838839132,
+      "Charge Transport & Separation": 0.622171765845766,
+      "Surface Reaction & Interface": 0.8977311279928968,
+      "Reaction Compatibility": 0.0
+    },
+    "normalization": "clip(raw_rule_weight_sum / scale_95pct, -1, 1)",
+    "pass_conditions": {
+      "Framework Formation": {
+        "operator": ">",
+        "value": 0.0
+      },
+      "Light Harvesting": {
+        "operator": ">=",
+        "value": 0.0
+      },
+      "Charge Transport & Separation": {
+        "operator": ">",
+        "value": 0.0
+      },
+      "Surface Reaction & Interface": {
+        "operator": ">",
+        "value": 0.0
+      },
+      "Reaction Compatibility": {
+        "operator": "not_evaluable",
+        "value": null
+      }
+    }
+  },
+  "ranking": {
+    "feature_definitions": {
+      "reaction_site_match": {
+        "formula": "value(A_B_compact_reaction_site_match)"
+      },
+      "topicity_match": {
+        "formula": "value(A_B_compact_topicity_match)"
+      },
+      "rigidity": {
+        "formula": "value(A_B_compact_mean_rigidity_index)"
+      },
+      "sp2_fraction": {
+        "formula": "value(A_B_compact_mean_sp2_fraction)"
+      },
+      "mean_molecular_weight": {
+        "formula": "value(A_B_mean_mol_wt)"
+      },
+      "mean_logp": {
+        "formula": "value(A_B_mean_logp)"
+      },
+      "mean_tpsa": {
+        "formula": "value(A_B_mean_tpsa)"
+      },
+      "mean_rotatable_bonds": {
+        "formula": "value(A_B_mean_rotatable_bonds)"
+      },
+      "mean_ring_count": {
+        "formula": "value(A_B_mean_ring_count)"
+      },
+      "mean_aromatic_ring_count": {
+        "formula": "value(A_B_mean_aromatic_rings)"
+      },
+      "mean_heavy_atom_count": {
+        "formula": "value(A_B_mean_heavy_atoms)"
+      },
+      "mean_hetero_fraction": {
+        "formula": "value(A_B_compact_mean_hetero_fraction)"
+      },
+      "btd_count": {
+        "formula": "value(overall_iupac_motif_acceptor_btd_count)"
+      },
+      "both_tetratopic": {
+        "formula": "min(value(A_compact_tetratopic), value(B_compact_tetratopic))"
+      }
+    },
+    "feature_weights": {
+      "reaction_site_match": 0.5699329643054543,
+      "topicity_match": 0.14606104569700248,
+      "rigidity": 6.0,
+      "sp2_fraction": 0.0,
+      "mean_molecular_weight": 0.0,
+      "mean_logp": 0.0,
+      "mean_tpsa": -0.008975465618991554,
+      "mean_rotatable_bonds": 0.09608712172290976,
+      "mean_ring_count": -0.05497701755890434,
+      "mean_aromatic_ring_count": -0.05728595406723453,
+      "mean_heavy_atom_count": -0.00032824301182314715,
+      "mean_hetero_fraction": 4.321340057157224,
+      "btd_count": 0.0,
+      "both_tetratopic": 0.24190017724350055,
+      "mean_molecular_weight_balance": -0.00013116345037171155,
+      "mean_logp_balance": 0.09512165798381716,
+      "mean_tpsa_balance": 0.0035259514206428515,
+      "mean_rotatable_bonds_balance": 0.04230787555990485,
+      "mean_ring_count_balance": -0.07276547536019015,
+      "mean_aromatic_ring_count_balance": -0.13680512399479178,
+      "rigidity_balance": 1.1409971835096058,
+      "mean_hetero_fraction_balance": -1.983840909722369,
+      "btd_count_balance": 0.0
+    },
+    "balance_centers": {
+      "mean_molecular_weight": 700.0,
+      "mean_logp": 11.0,
+      "mean_tpsa": 105.0,
+      "mean_rotatable_bonds": 8.5,
+      "mean_ring_count": 8.5,
+      "mean_aromatic_ring_count": 8.5,
+      "rigidity": 0.86,
+      "mean_hetero_fraction": 0.13,
+      "btd_count": 1.2
+    },
+    "mechanism_features": {
+      "Framework Formation": [
+        "reaction_site_match",
+        "topicity_match",
+        "both_tetratopic"
+      ],
+      "Light Harvesting": [
+        "sp2_fraction",
+        "mean_molecular_weight",
+        "mean_logp",
+        "btd_count",
+        "mean_molecular_weight_balance",
+        "mean_logp_balance",
+        "btd_count_balance"
+      ],
+      "Charge Transport & Separation": [
+        "rigidity",
+        "mean_aromatic_ring_count",
+        "mean_hetero_fraction",
+        "mean_aromatic_ring_count_balance",
+        "rigidity_balance",
+        "mean_hetero_fraction_balance"
+      ],
+      "Surface Reaction & Interface": [
+        "mean_tpsa",
+        "mean_rotatable_bonds",
+        "mean_ring_count",
+        "mean_heavy_atom_count",
+        "mean_tpsa_balance",
+        "mean_rotatable_bonds_balance",
+        "mean_ring_count_balance"
+      ],
+      "Reaction Compatibility": []
+    },
+    "family_rules": [
+      {
+        "priority_order": 1,
+        "family": "oxadiazole_fluorene_triphenylamine",
+        "required_motifs": [
+          "acceptor:oxadiazole",
+          "donor:fluorene",
+          "donor:triphenylamine"
+        ],
+        "bonus": 4.0,
+        "light_partition": 0.6,
+        "charge_partition": 0.4
+      },
+      {
+        "priority_order": 2,
+        "family": "btd_carbazole",
+        "required_motifs": [
+          "acceptor:btd",
+          "donor:carbazole"
+        ],
+        "bonus": 2.5,
+        "light_partition": 0.6,
+        "charge_partition": 0.4
+      },
+      {
+        "priority_order": 3,
+        "family": "btd_pyrene",
+        "required_motifs": [
+          "acceptor:btd",
+          "donor:pyrene"
+        ],
+        "bonus": 2.0,
+        "light_partition": 0.6,
+        "charge_partition": 0.4
+      },
+      {
+        "priority_order": 4,
+        "family": "btd_fluorene",
+        "required_motifs": [
+          "acceptor:btd",
+          "donor:fluorene"
+        ],
+        "bonus": 3.5,
+        "light_partition": 0.6,
+        "charge_partition": 0.4
+      },
+      {
+        "priority_order": 5,
+        "family": "btd_triphenylamine",
+        "required_motifs": [
+          "acceptor:btd",
+          "donor:triphenylamine"
+        ],
+        "bonus": 3.0,
+        "light_partition": 0.6,
+        "charge_partition": 0.4
+      }
+    ],
+    "other_family_bonus": 0.0,
+    "pair_bonus_partition": {
+      "Light Harvesting": 0.6,
+      "Charge Transport & Separation": 0.4
+    },
+    "bonus_scale": 1.0,
+    "multi_mechanism_score": "sum of all ranking-feature and pair-rule contributions"
+  },
+  "selection": {
+    "top_k": 5,
+    "repeat_family_penalty": 1.5,
+    "selection_score": "multi_mechanism_score - repeat_family_penalty * prior_selected_count_in_family",
+    "tie_break": "ascending candidate_index"
+  }
+}
